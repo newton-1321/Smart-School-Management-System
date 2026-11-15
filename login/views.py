@@ -39,7 +39,8 @@ def teacher_dashboard(request):
 
 def superuser_dashboard(request):
     if request.user.is_superuser:
-        return render(request, 'dashboards/superdashboard.html')
+        admins = User.objects.filter(role = 'admin').order_by('username')
+        return render(request, 'dashboards/superdashboard.html', {'admins': admins})
     else:
         return redirect('login')
 

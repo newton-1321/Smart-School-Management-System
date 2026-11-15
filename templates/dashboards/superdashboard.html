@@ -12,7 +12,26 @@
 </head>
 <body>
     <h1 class="Title">Superuser Dashboard</h1>
-    <div class="main-div">
+    <form class="add-popup">
+        <h1 class="newadmin-txt">Add new admin</h1>
+        <div class="field">
+            <h3>Username</h3>
+            <input type="text" name="username"/>
+        </div>
+            <div class="field">
+            <h3>Password</h3>
+            <input type="password" name="password"/>
+        </div>
+                <div class="field">
+            <h3>Confirm Password</h3>
+            <input type="password" name="confirm-password"/>
+        </div>
+        <button>
+            Add
+        </button>
+
+    </form>
+    <div class="main-div hidden">
         <div class="sub-div">
             <h1 id="admin-txt">Admins</h1>
             <button class="add-btn">+ Add</button>
@@ -33,8 +52,12 @@
                 <tr>
                     <td>{{ forloop.counter }}</td>
                     <td>{{ i.username }}</td>
-                    <td>{{ i.username }}</td>
+                    <td>{{ i.is_active }}</td>
+                    <td><button class = 'option-btn'>...</button></td>
                 </tr>
+       {% empty %}
+
+        {% endfor %}
             </tbody>
         </table>
     </div>
@@ -46,7 +69,7 @@
                 btn.classList.remove('clicked');
             }, { once: true });
         });
-    });s
+    }); 
 </script>
 </body> 
 </html>
