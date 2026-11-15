@@ -1,0 +1,211 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background-image: url("/static/css/Frame.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.slide {
+  position: relative;
+  width: 848px;
+  height: 595px;
+  background: transparent;
+  overflow: hidden;
+}
+
+
+
+/* ---------- Title ---------- */
+.title {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 40px;
+  line-height: 50px;
+  font-weight: 700;
+  color: #1f2340;
+}
+
+/* ---------- Card ---------- */
+.card {
+  position: absolute;
+  top: 116px;
+  left: 80px;
+  width: 680px;
+  height: 442px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  overflow: hidden;
+}
+
+.photo {
+  width: 340px;
+  height: 100%;
+  background-image: url("/static/css/class-img.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777777;
+  font-size: 14px;
+}
+
+.panel {
+  flex: 1;
+  position: relative;
+}
+
+.panel-title {
+  text-align: center;
+  font-size: 30px;
+  line-height: 44px;
+  font-weight: 700;
+  color: #1f2340;
+  padding-top: 10px;
+}
+
+/* ---------- Login box ---------- */
+.login-box {
+  position: absolute;
+  top: 70px;
+  left: 27px;
+  width: 287px;
+  height: 342px;
+  background: #e1e4f5;
+  border-top: 4px solid #3b4aa8;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  padding: 32px 21px 0;
+}
+
+/* ---------- Role tabs ---------- */
+.tabs {
+  display: flex;
+  align-items: center;
+  height: 39px;
+  margin: 0 -9px;
+  padding: 3px;
+  background: #e8eaf7;
+  border: 1px solid #3b4aa8;
+  border-radius: 999px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.15);
+}
+
+.tab {
+  flex: 1;
+  height: 100%;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2340;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.tab:hover {
+  background: rgba(59, 74, 168, 0.12);
+}
+.tab.active {
+  background: #3b4aa8;
+  color: #ffffff;
+}
+
+/* ---------- Fields ---------- */
+.field {
+  margin-top: 12px;
+}
+.tabs + input + .field {
+  margin-top: 23px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  line-height: 13px;
+  color: #1f2340;
+  margin-bottom: 2px;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  height: 31px;
+  border: none;
+  border-bottom: 2px solid #8f98d6;
+  border-radius: 5px;
+  background: #ffffff;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #1f2340;
+  outline: none;
+}
+.field input:focus {
+  border-bottom-color: #3b4aa8;
+}
+
+/* ---------- Remember / forgot ---------- */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  height: 12px;
+  font-size: 8px;
+  color: #1f2340;
+}
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.remember input {
+  width: 9px;
+  height: 9px;
+}
+.forgot {
+  color: #1f2340;
+  text-decoration: none;
+}
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Login button ---------- */
+.login-btn {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-top: 19px;
+  background: #3b4aa8;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.login-btn:hover {
+  background: #2f3c8c;
+}

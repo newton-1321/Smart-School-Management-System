@@ -1,0 +1,92 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+  <div class="slide">
+
+
+
+    <h1 class="title">Smart Management</h1>
+
+    <div class="card">
+
+      <!-- Placeholder for the classroom image -->
+      <div class="photo">
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Login</h2>
+
+        <form class="login-box" id="login-form">
+
+          <div class="tabs" role="tablist" aria-label="Login as">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-role="admin">Admin</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-role="teacher">Teacher</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-role="student">Student</button>
+          </div>
+
+          <input type="hidden" id="role" name="role" value="admin">
+
+          <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" autocomplete="username">
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" autocomplete="current-password">
+          </div>
+
+          <div class="options">
+            <label class="remember">
+              <input type="checkbox" name="remember"> Remember me
+            </label>
+            <a href="#" class="forgot">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="login-btn">Login</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Switch between Admin / Teacher / Student
+    const tabs = document.querySelectorAll('.tab');
+    const roleInput = document.getElementById('role');
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        roleInput.value = tab.dataset.role;
+      });
+    });
+
+    // Handle the Login button
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      console.log('Login attempt as:', data.get('role'), '| user:', data.get('username'));
+      // TODO: send the data to your backend here
+    });
+  </script>
+
+</body>
+</html>

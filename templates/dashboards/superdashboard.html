@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/superdashboard.css' %}">
+    <title>SuperDashboard</title>
+</head>
+<body>
+    <h1 class="Title">Superuser Dashboard</h1>
+    <div class="main-div">
+        <div class="sub-div">
+            <h1 id="admin-txt">Admins</h1>
+            <button class="add-btn">+ Add</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>S.no.</th>
+                    <th>Name</th>
+                    <th>Is_active</th>
+                    <th>Options</th>
+                </tr>
+            
+            </thead>
+            
+            <tbody>
+                {% for i in admins %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.username }}</td>
+                    <td>{{ i.username }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+<script>
+    document.querySelectorAll('.add-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            btn.classList.add('clicked');
+            btn.addEventListener('animationend', function () {
+                btn.classList.remove('clicked');
+            }, { once: true });
+        });
+    });s
+</script>
+</body> 
+</html>
