@@ -28,14 +28,26 @@
       <div class="panel">
         <h2 class="panel-title">Login</h2>
 
-        <form class="login-box" id="login-form">
+<form class="login-box" id="login-form" method="POST" action="{% url 'login_info' %}?{{ request.GET.urlencode }}">
+  {% csrf_token %}
 
-          <div class="tabs" role="tablist" aria-label="Login as">
-            <button type="button" class="tab active" role="tab" aria-selected="true" data-role="admin">Admin</button>
-            <button type="button" class="tab" role="tab" aria-selected="false" data-role="teacher">Teacher</button>
-            <button type="button" class="tab" role="tab" aria-selected="false" data-role="student">Student</button>
-          </div>
+  {% with current=request.GET.role|default:'admin' %}
 
+<nav class="role-tabs">
+  <div class="tabs" role="tablist" aria-label="Login as">
+    <a href="{% url 'login' %}?role=admin"
+       class="tab {% if current == 'admin' %}active{% endif %}"
+       data-role="admin">Admin</a>
+    <a href="{% url 'login' %}?role=teacher"
+       class="tab {% if current == 'teacher' %}active{% endif %}"
+       data-role="teacher">Teacher</a>
+    <a href="{% url 'login' %}?role=student"
+       class="tab {% if current == 'student' %}active{% endif %}"
+       data-role="student">Student</a>
+  </div>
+</nav>
+{% endwith %}
+        
           <input type="hidden" id="role" name="role" value="admin">
 
           <div class="field">
@@ -62,31 +74,6 @@
 
   </div>
 
-  <script>
-    // Switch between Admin / Teacher / Student
-    const tabs = document.querySelectorAll('.tab');
-    const roleInput = document.getElementById('role');
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
-        roleInput.value = tab.dataset.role;
-      });
-    });
-
-    // Handle the Login button
-    document.getElementById('login-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const data = new FormData(e.target);
-      console.log('Login attempt as:', data.get('role'), '| user:', data.get('username'));
-      // TODO: send the data to your backend here
-    });
-  </script>
 
 </body>
 </html>

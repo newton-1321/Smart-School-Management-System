@@ -12,26 +12,33 @@
 </head>
 <body>
     <h1 class="Title">Superuser Dashboard</h1>
-    <form class="add-popup">
-        <h1 class="newadmin-txt">Add new admin</h1>
+    <form class="add-popup hidden" method="post" action="{% url 'add_admin' %}">
+        {% csrf_token %}
+        <div class="top">
+            <h1 class="newadmin-txt">Add new admin</h1>
+            <button class="popup-close">x</button>
+        </div>
         <div class="field">
             <h3>Username</h3>
-            <input type="text" name="username"/>
+            <input type="text" name="username" required />
         </div>
             <div class="field">
             <h3>Password</h3>
-            <input type="password" name="password"/>
+            <input type="password" name="password1" required/>
         </div>
                 <div class="field">
             <h3>Confirm Password</h3>
-            <input type="password" name="confirm-password"/>
+            <input type="password" name="password2" required/>
         </div>
-        <button>
+        <button type="submit">
             Add
         </button>
+        {% for message in messages %}
+    <p>{{ message }}</p>
+{% endfor %}
 
     </form>
-    <div class="main-div hidden">
+    <div class="main-div">
         <div class="sub-div">
             <h1 id="admin-txt">Admins</h1>
             <button class="add-btn">+ Add</button>
@@ -53,7 +60,17 @@
                     <td>{{ forloop.counter }}</td>
                     <td>{{ i.username }}</td>
                     <td>{{ i.is_active }}</td>
-                    <td><button class = 'option-btn'>...</button></td>
+                    <td>
+                        <div data-index="{{ forloop.counter }}">
+                            <button class = 'option-btn' data-index="{{ forloop.counter }}">...</button>
+
+                            <div class="drop-down hide" id = 'menu-{{ forloop.counter }}'>
+                                <button class="drop-menu-btn deactivate" data-index="{{ forloop.counter }}">Deactivate</button>
+                                <button class="drop-menu-btn delete" data-index="{{ forloop.counter }}">Delete</button>
+                            </div>
+
+                        </div>
+                    </td>
                 </tr>
        {% empty %}
 
@@ -65,11 +82,66 @@
     document.querySelectorAll('.add-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
             btn.classList.add('clicked');
+            document.querySelector('.add-popup').classList.remove('hidden');
             btn.addEventListener('animationend', function () {
                 btn.classList.remove('clicked');
             }, { once: true });
         });
     }); 
+    const popup = document.querySelector('.add-popup');
+
+    if (popup) {
+        // Close the pop-up with any close button
+        document.querySelectorAll('.popup-close').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                popup.classList.add('hidden');
+                popup.hidden = true;
+            });
+        });
+
+        // Open it again after a failed submit (the template sets data-open="true")
+        if (popup.dataset.open === 'true') {
+            popup.classList.remove('hidden');
+            popup.hidden = false;
+        }
+    }
+
+    function closeAllDropdowns() {
+    document.querySelectorAll('.drop-down').forEach(function (menu) {
+        menu.classList.add('hide');
+    });
+}
+
+        const dropDown = document.querySelectorAll('.option-btn')
+        dropDown.forEach(function(dropDown){
+            dropDown.addEventListener('click', function(){
+            const dropNum = this.dataset.index
+            if (document.querySelector(`#menu-${dropNum}`).classList.contains('hide')){
+
+                document.querySelector(`#menu-${dropNum}`).classList.remove('hide')
+            }
+            else{
+                document.querySelector(`#menu-${dropNum}`).classList.add('hide')
+            }
+        })
+        })
+    
+    const dropBtn = document.querySelectorAll('.drop-menu-btn')
+    dropBtn.forEach(function(dropBtn){
+        dropBtn.addEventListener('click', function(){
+            console.log('pressed')
+            if (dropBtn.classList.contains('deactivate')){
+                console.log(`deactivate-${this.dataset.index}`)
+            }
+        })
+    })
+
+    document.addEventListener('click', function (e) {
+    if (!e.target.closest('.drop-down') && !e.target.closest('.option-btn')) {
+        closeAllDropdowns();
+    }
+});
+
 </script>
 </body> 
 </html>

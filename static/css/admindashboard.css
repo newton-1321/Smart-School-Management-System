@@ -1,0 +1,12 @@
+body{
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logout-btn{
+    background-color: red;
+    border-color: black;
+
+}

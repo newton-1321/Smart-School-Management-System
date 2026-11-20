@@ -108,6 +108,11 @@ body {
 }
 
 .tab {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   flex: 1;
   height: 100%;
   border: none;
@@ -209,3 +214,4 @@ body {
 .login-btn:hover {
   background: #2f3c8c;
 }
+
