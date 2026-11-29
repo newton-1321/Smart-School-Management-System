@@ -103,10 +103,3 @@ def login_info(request):
                 print("not an admin")
                 return redirect('login')
 
-@role_required('admin')
-def student_registration(request):
-    return render(request, 'Registration/student-registration.html')
-
-@role_required('admin')
-def teacher_registration(request):
-    return render(request, 'Registration/teacher-registration.html')

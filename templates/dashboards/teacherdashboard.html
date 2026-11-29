@@ -1,18 +1,270 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart School | {{ teacher.First_name }} {{ teacher.Last_name }}</title>
     <link rel="stylesheet" href="{% static 'css/teacherdashboard.css' %}">
-    <title>Document</title>
 </head>
 <body>
-    <form action="{% url 'logout' %}" method = "POST">
-        {% csrf_token %}
-        <button type = "submit" name="logout" class="logout-btn">LOG OUT</button>
-    </form>
 
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <div>
+                <div class="brand-title">Smart School</div>
+                <div class="brand-sub">Teacher Portal</div>
+            </div>
+        </div>
+
+        <ul class="nav-list">
+            <li>
+                <a href="{% url 'teacher_dashboard' %}" class="active">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'mark_attendance' %}">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    Attendance
+                </a>
+            </li>
+            <li>
+                <a href="#grading">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    Assignments &amp; Grading
+                </a>
+            </li>
+        </ul>
+
+        <button type="button" class="settings-btn" onclick="openProfileModal()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Profile Settings
+        </button>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="dashboardSearch" placeholder="Search assignments or class sections..." onkeyup="filterDashboard()">
+            </div>
+            <div class="topbar-right">
+                <span class="topbar-id">Teacher ID: {{ teacher.Teacher_id }}</span>
+                <a href="{% url 'mark_attendance' %}" class="btn-primary-sm">Take Attendance</a>
+            </div>
+        </header>
+
+        <main class="content">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Hero Banner + Teacher Summary Card -->
+            <section class="hero-row">
+                <div class="welcome-banner">
+                    <div>
+                        <h1>{{ greeting }},<br>{{ teacher.First_name }} {{ teacher.Last_name }}</h1>
+                        <p>Manage daily attendance and student grading from your workspace.</p>
+                        <div class="meta-pills">
+                            <span class="meta-pill">ID: <strong>{{ teacher.Teacher_id }}</strong></span>
+                            <span class="meta-pill">Joined: <strong>{{ teacher.admission_date }}</strong></span>
+                        </div>
+                    </div>
+                    <div class="banner-action">
+                        <a href="{% url 'mark_attendance' %}" class="btn-banner">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            Go to Attendance Page
+                        </a>
+                    </div>
+                </div>
+
+                <div class="teacher-card" onclick="openProfileModal()">
+                    <div class="teacher-card-top">
+                        <h3>{{ teacher.First_name }} {{ teacher.Last_name }}</h3>
+                        <p>{{ teacher.Teacher_id }} &bull; {{ teacher.get_Gender_display }}</p>
+                        <p>{{ teacher.Email|default:"No email set" }}</p>
+                    </div>
+                    <div class="teacher-card-bottom">
+                        <div>
+                            <span>Contact Phone</span>
+                            <strong>{{ teacher.Phone }}</strong>
+                        </div>
+                        <span class="card-cta">Profile Settings &rsaquo;</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3 KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-blue">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div>
+                        <div class="kpi-title">Total Students</div>
+                        <div class="kpi-value">{{ total_students|default:"0" }}</div>
+                        <div class="kpi-sub">Across active rosters</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-amber">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <div>
+                        <div class="kpi-title">Pending Grading</div>
+                        <div class="kpi-value">{{ pending_grading_count|default:"0" }}</div>
+                        <div class="kpi-sub">Submissions awaiting review</div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-icon kpi-green">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    </div>
+                    <div>
+                        <div class="kpi-title">Today's Attendance Logged</div>
+                        <div class="kpi-value">{{ attendance_logged|default:"0 / 0" }}</div>
+                        <div class="kpi-sub">Sections recorded today</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2-Column Main Grid: Class Attendance Snapshot & Assignments Queue -->
+            <section class="main-grid">
+                <div class="panel" id="attendance">
+                    <div class="panel-header">
+                        <span class="panel-title">Class Attendance Snapshot</span>
+                        <a href="{% url 'mark_attendance' %}" class="btn-outline-sm">Manage Attendance &rarr;</a>
+                    </div>
+
+                    <div class="attendance-body">
+                        <div class="bar-chart">
+                            {% for item in weekly_attendance %}
+                                <div class="bar-col">
+                                    <div class="bar-fill"></div>
+                                    <span class="bar-label">{{ item.day }}</span>
+                                </div>
+                            {% empty %}
+                                <div class="bar-col"><div class="bar-fill" style="height: 92%;"></div><span class="bar-label">Mon</span></div>
+                                <div class="bar-col"><div class="bar-fill" style="height: 89%;"></div><span class="bar-label">Tue</span></div>
+                                <div class="bar-col"><div class="bar-fill" style="height: 94%;"></div><span class="bar-label">Wed</span></div>
+                                <div class="bar-col"><div class="bar-fill" style="height: 91%;"></div><span class="bar-label">Thu</span></div>
+                                <div class="bar-col"><div class="bar-fill" style="height: 96%;"></div><span class="bar-label">Fri</span></div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="ring-summary">
+                            <div class="donut" style="--pct: {{ avg_attendance|default:92 }}%;">
+                                <div class="donut-inner">{{ avg_attendance|default:92 }}%</div>
+                            </div>
+                            <div class="legend-list">
+                                <div class="legend-item"><span><i class="dot dot-blue"></i>Present</span><strong>{{ present_count|default:"138" }}</strong></div>
+                                <div class="legend-item"><span><i class="dot dot-red"></i>Absent</span><strong>{{ absent_count|default:"9" }}</strong></div>
+                                <div class="legend-item"><span><i class="dot dot-amber"></i>Late</span><strong>{{ late_count|default:"3" }}</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-footer">
+                        <a href="{% url 'mark_attendance' %}" class="btn-full">Open Attendance Sheet</a>
+                    </div>
+                </div>
+
+                <div class="panel" id="grading">
+                    <div class="panel-header">
+                        <span class="panel-title">Assignments &amp; Grading Queue</span>
+                        <span class="panel-meta">Recent Submissions</span>
+                    </div>
+                    <div class="assign-list">
+                        {% for item in assignments %}
+                            <div class="assign-row searchable-item">
+                                <span class="class-tag">{{ item.class_name }}</span>
+                                <div class="assign-info">
+                                    <div class="assign-title">{{ item.title }}</div>
+                                    <div class="assign-due">Due: {{ item.due }} &bull; {{ item.submitted_count }} submitted</div>
+                                </div>
+                                <span class="status-tag {% if item.is_graded %}status-graded{% else %}status-pending{% endif %}">
+                                    {% if item.is_graded %}Graded{% else %}Needs Grading{% endif %}
+                                </span>
+                            </div>
+                        {% empty %}
+                            <div class="assign-row searchable-item">
+                                <span class="class-tag">Class 12 - A</span>
+                                <div class="assign-info">
+                                    <div class="assign-title">Electrostatics Numericals Worksheet</div>
+                                    <div class="assign-due">Due: 02 Dec 2026 &bull; 36/38 submitted</div>
+                                </div>
+                                <span class="status-tag status-pending">Needs Grading</span>
+                            </div>
+                            <div class="assign-row searchable-item">
+                                <span class="class-tag">Class 12 - B</span>
+                                <div class="assign-info">
+                                    <div class="assign-title">Django Models &amp; ORM Lab</div>
+                                    <div class="assign-due">Due: 04 Dec 2026 &bull; 34/36 submitted</div>
+                                </div>
+                                <span class="status-tag status-pending">Needs Grading</span>
+                            </div>
+                            <div class="assign-row searchable-item">
+                                <span class="class-tag">Class 11 - A</span>
+                                <div class="assign-info">
+                                    <div class="assign-title">Organic Nomenclature Quiz</div>
+                                    <div class="assign-due">Due: 28 Nov 2026 &bull; 40/40 submitted</div>
+                                </div>
+                                <span class="status-tag status-graded">Graded</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Profile Settings Modal (Logout Nested Inside) -->
+    <div class="modal-backdrop" id="profileModal" onclick="if(event.target === this) closeProfileModal()">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Profile Settings</h2>
+                <button type="button" class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-row"><span>Teacher ID</span><strong>{{ teacher.Teacher_id }}</strong></div>
+                <div class="modal-row"><span>Username</span><strong>{{ request.user.username }}</strong></div>
+                <div class="modal-row"><span>Full Name</span><strong>{{ teacher.First_name }} {{ teacher.Last_name }}</strong></div>
+                <div class="modal-row"><span>Gender</span><strong>{{ teacher.get_Gender_display }}</strong></div>
+                <div class="modal-row"><span>Phone</span><strong>{{ teacher.Phone }}</strong></div>
+                <div class="modal-row"><span>Email</span><strong>{{ teacher.Email|default:"Not provided" }}</strong></div>
+                <div class="modal-row"><span>Joined Date</span><strong>{{ teacher.admission_date }}</strong></div>
+            </div>
+            <div class="modal-footer">
+                <a href="{% url 'logout' %}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openProfileModal() {
+            document.getElementById("profileModal").classList.add("open");
+        }
+        function closeProfileModal() {
+            document.getElementById("profileModal").classList.remove("open");
+        }
+        function filterDashboard() {
+            const q = document.getElementById("dashboardSearch").value.toLowerCase();
+            document.querySelectorAll(".searchable-item").forEach(el => {
+                el.style.display = el.textContent.toLowerCase().includes(q) ? "" : "none";
+            });
+        }
+    </script>
 </body>
 </html>

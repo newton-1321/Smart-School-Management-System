@@ -1,0 +1,193 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management | Smart School</title>
+
+    <link rel="stylesheet" href="{% static 'css/attendance.css' %}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="admin-profile">
+                <span>Administrator</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <!-- Page Heading -->
+            <div class="welcome-banner">
+                <div>
+                    <h1>Attendance Management</h1>
+                    <p>Track and manage daily student attendance.</p>
+                </div>
+                <div class="banner-icon">☑</div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">♧</div>
+                    <div>
+                        <p>Total Students</p>
+                        <h2>{{ students.count }}</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Present</p>
+                        <h2>{{ present_count|default:0 }}</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">✕</div>
+                    <div>
+                        <p>Absent</p>
+                        <h2>{{ absent_count|default:0 }}</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <div>
+                        <p>On Leave</p>
+                        <h2>{{ leave_count|default:0 }}</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Attendance Form -->
+            <section class="attendance-card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Mark Attendance</h2>
+                        <p>Select a date and mark each student's status.</p>
+                    </div>
+
+                    <span class="status-badge">Daily Attendance</span>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="date-section">
+                        <label for="attendance-date">Attendance Date</label>
+                        <input
+                            type="date"
+                            id="attendance-date"
+                            name="Date"
+                            value="{{ selected_date|date:'Y-m-d' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Leave</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for student in students %}
+                                <tr>
+                                    <td>{{ student.Student_id }}</td>
+
+                                    <td>
+                                        <div class="student-name">
+                                            <div class="student-avatar">
+                                                {{ student.First_name|first }}
+                                            </div>
+                                            <div>
+                                                <strong>
+                                                    {{ student.First_name }}
+                                                    {{ student.Last_name }}
+                                                </strong>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <label class="radio-option present">
+                                            <input
+                                                type="radio"
+                                                name="attendance_{{ student.pk }}"
+                                                value="Present"
+                                                required
+                                            >
+                                            <span></span>
+                                        </label>
+                                    </td>
+
+                                    <td>
+                                        <label class="radio-option absent">
+                                            <input
+                                                type="radio"
+                                                name="attendance_{{ student.pk }}"
+                                                value="Absent"
+                                            >
+                                            <span></span>
+                                        </label>
+                                    </td>
+
+                                    <td>
+                                        <label class="radio-option leave">
+                                            <input
+                                                type="radio"
+                                                name="attendance_{{ student.pk }}"
+                                                value="Leave"
+                                            >
+                                            <span></span>
+                                        </label>
+                                    </td>
+                                </tr>
+
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="empty-message">
+                                        No students registered yet.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="form-footer">
+                        <p>Make sure every student has an attendance status selected.</p>
+                        <button type="submit" class="save-btn">
+                            Save Attendance →
+                        </button>
+                    </div>
+
+                </form>
+            </section>
+
+        </section>
+    </main>
+
+</div>
+
+</body>
+</html>

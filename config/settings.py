@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-ygsnl*uhux2&w5vd&+xdo^5nh!7lnh24ab6jl+@i59q3b8hf#@
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
+    
 
 # Application definition
 
@@ -37,7 +37,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'login'
+    'login',
+    'Students',
+    'Teachers'
 ]
 
 MIDDLEWARE = [
@@ -51,7 +53,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'config.urls'
-AUTH_USER_MODEL = "login.user"
+AUTH_USER_MODEL = "login.User"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "dashboard"
 

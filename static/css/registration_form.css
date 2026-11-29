@@ -113,3 +113,9 @@ body {
         gap: 12px;
     }
 }
+
+.subject-check{
+    display: flex;
+    justify-content: space-between;
+    width: auto;
+}

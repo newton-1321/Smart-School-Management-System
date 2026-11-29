@@ -13,6 +13,9 @@
         {% csrf_token %}
         <button type = "submit" name="logout" class="logout-btn">LOG OUT</button>
     </form>
-    
+    <div class="forms">
+        <a class="form-link" href="{% url 'student_registration' %}">Add Student</a>
+        <a class="form-link" href="{% url 'teacher_registration' %}">Add Teacher</a>
+    </div>
 </body>
 </html>
